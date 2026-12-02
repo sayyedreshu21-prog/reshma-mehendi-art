@@ -358,74 +358,77 @@ document.addEventListener("DOMContentLoaded", function () {
         submitButton.textContent = "SAVING...";
 
 
-       fetch(GOOGLE_SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-        "Content-Type": "text/plain;charset=UTF-8"
-    },
-    body: JSON.stringify(bookingData)
-})
-        .then(function () {
+        const formBody = new URLSearchParams();
 
-            /* =========================
-               WHATSAPP
-            ========================= */
-
-            const whatsappNumber = "918668526211";
-
-
-            const message =
-                "Hello Reshma Mehendi Art!\n\n" +
-                "*New Appointment Request*\n\n" +
-                "Name: " + name + "\n" +
-                "Phone: " + phone + "\n" +
-                "Mehendi Type: " + mehendiType + "\n" +
-                "Date: " + formattedDate + "\n" +
-                "Time: " + selectedTime;
-
-
-            const whatsappURL =
-                "https://wa.me/" +
-                whatsappNumber +
-                "?text=" +
-                encodeURIComponent(message);
-
-
-            window.open(
-                whatsappURL,
-                "_blank"
-            );
-
-
-            alert(
-                "Appointment saved successfully!\n\n" +
-                "Date: " + formattedDate +
-                "\nTime: " + selectedTime
-            );
-
-
-            appointmentForm.reset();
-
-            submitButton.disabled = false;
-
-            submitButton.textContent =
-                "CONFIRM APPOINTMENT";
-
-        })
-        .catch(function (error) {
-
-            console.error("Booking Error:", error);
-
-            alert(
-                "There was a problem saving the appointment. Please try again."
-            );
-
-            submitButton.disabled = false;
-
-            submitButton.textContent =
-                "CONFIRM APPOINTMENT";
+        Object.keys(bookingData).forEach(function (key) {
+            formBody.append(key, bookingData[key]);
         });
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: formBody
+        })
+            .then(function () {
+
+                /* =========================
+                   WHATSAPP
+                ========================= */
+
+                const whatsappNumber = "918668526211";
+
+
+                const message =
+                    "Hello Reshma Mehendi Art!\n\n" +
+                    "*New Appointment Request*\n\n" +
+                    "Name: " + name + "\n" +
+                    "Phone: " + phone + "\n" +
+                    "Mehendi Type: " + mehendiType + "\n" +
+                    "Date: " + formattedDate + "\n" +
+                    "Time: " + selectedTime;
+
+
+                const whatsappURL =
+                    "https://wa.me/" +
+                    whatsappNumber +
+                    "?text=" +
+                    encodeURIComponent(message);
+
+
+                window.open(
+                    whatsappURL,
+                    "_blank"
+                );
+
+
+                alert(
+                    "Appointment saved successfully!\n\n" +
+                    "Date: " + formattedDate +
+                    "\nTime: " + selectedTime
+                );
+
+
+                appointmentForm.reset();
+
+                submitButton.disabled = false;
+
+                submitButton.textContent =
+                    "CONFIRM APPOINTMENT";
+
+            })
+            .catch(function (error) {
+
+                console.error("Booking Error:", error);
+
+                alert(
+                    "There was a problem saving the appointment. Please try again."
+                );
+
+                submitButton.disabled = false;
+
+                submitButton.textContent =
+                    "CONFIRM APPOINTMENT";
+            });
 
     });
 
