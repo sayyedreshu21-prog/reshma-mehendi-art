@@ -260,13 +260,15 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
         message: message
     };
 
+    const formBody = new URLSearchParams();
+    Object.keys(data).forEach(function (key) {
+        formBody.append(key, data[key]);
+    });
+
     fetch(scriptURL, {
         method: "POST",
         mode: "no-cors",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
+        body: formBody
     })
     .then(() => {
         document.getElementById("contactForm").reset();
